@@ -40,13 +40,13 @@ async function loadRegulations() {
 // ── CALL CLAUDE VIA BACKGROUND ────────────────────────────────────────────────
 function callClaude(prompt) {
   return new Promise((resolve, reject) => {
-    chrome.storage.local.get(['apiKey'], ({ apiKey }) => {
-      if (!apiKey) { reject(new Error('No API key')); return; }
+    chrome.storage.local.get(['apiKey', 'backendUrl'], ({ apiKey, backendUrl }) => {
+      if (!apiKey && !backendUrl) { reject(new Error('No API key or backend URL')); return; }
       chrome.runtime.sendMessage(
-        { action: 'callGemini', prompt, apiKey },
+        { action: 'callGemini', prompt },
         (res) => {
           if (chrome.runtime.lastError) { reject(chrome.runtime.lastError); return; }
-          if (!res.success) { reject(new Error(res.error)); return; }
+          if (!res || !res.success) { reject(new Error(res?.error || 'No response')); return; }
           resolve(res.data);
         }
       );

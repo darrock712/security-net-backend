@@ -84,12 +84,16 @@
 
   <div class="btn-area">
     <button class="btn btn-primary" id="analyzeBtn" disabled>Analyze This Lease</button>
-    <div class="key-label" style="padding: 0; font-size: 11px; color: #4a6a8a;">Claude API Key</div>
+    <div class="key-label" style="padding: 0; font-size: 11px; color: #4a6a8a;">Backend URL (recommended)</div>
     <div class="key-field" style="padding: 0;">
-      <input class="key-input" id="apiKeyInput" type="password" placeholder="sk-ant-..." autocomplete="off">
+      <input class="key-input" id="backendUrlInput" type="url" placeholder="http://localhost:8000" autocomplete="off">
     </div>
-    <button class="btn btn-secondary" id="saveKeyBtn">Save API Key</button>
-    <div class="key-saved" id="keySaved">✓ Key saved</div>
+    <div class="key-label" style="padding: 0; font-size: 11px; color: #4a6a8a;">or Gemini API Key (local demo only)</div>
+    <div class="key-field" style="padding: 0;">
+      <input class="key-input" id="apiKeyInput" type="password" placeholder="AIza..." autocomplete="off">
+    </div>
+    <button class="btn btn-secondary" id="saveKeyBtn">Save Settings</button>
+    <div class="key-saved" id="keySaved">✓ Saved</div>
   </div>
 
   <script src="popup.js"></script>

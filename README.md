@@ -1,5 +1,7 @@
 # Security Net
 
+[![ci](https://github.com/darrock712/security-net-backend/actions/workflows/ci.yml/badge.svg)](https://github.com/darrock712/security-net-backend/actions/workflows/ci.yml)
+
 **An AI lease reviewer that lives in your browser.** Open a lease PDF in Chrome, click Security Net, and get every key term in plain language, flagged against Seattle tenant law, then re-ranked around what matters to you.
 
 ![Demo GIF placeholder: record opening a lease PDF, clicking Analyze, expanding a flagged term](docs/demo.gif)

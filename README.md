@@ -4,8 +4,6 @@
 
 **An AI lease reviewer that lives in your browser.** Open a lease PDF in Chrome, click Security Net, and get every key term in plain language, flagged against Seattle tenant law, then re-ranked around what matters to you.
 
-![Demo GIF placeholder: record opening a lease PDF, clicking Analyze, expanding a flagged term](docs/demo.gif)
-
 > Started as an interactive prototype for a University of Washington HCI course.
 
 ---

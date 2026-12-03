@@ -37,8 +37,8 @@ async function loadRegulations() {
   return res.json();
 }
 
-// ── CALL CLAUDE VIA BACKGROUND ────────────────────────────────────────────────
-function callClaude(prompt) {
+// ── CALL THE MODEL VIA BACKGROUND ────────────────────────────────────────────────
+function callModel(prompt) {
   return new Promise((resolve, reject) => {
     chrome.storage.local.get(['apiKey', 'backendUrl'], ({ apiKey, backendUrl }) => {
       if (!apiKey && !backendUrl) { reject(new Error('No API key or backend URL')); return; }
@@ -215,7 +215,7 @@ Answer in 2-4 sentences. Be specific and grounded in the lease details above.
 Do not give legal advice — explain and inform. If uncertain, say so clearly.
     `.trim();
 
-    const answer = await callClaude(prompt);
+    const answer = await callModel(prompt);
     responseEl.textContent = answer;
     responseEl.style.display = 'block';
     input.value = '';
@@ -270,7 +270,7 @@ prioritySubmitBtn.addEventListener('click', async () => {
 
   try {
     const prompt = buildPriorityPrompt(leaseSummaryCache, [...selectedTags], freeText);
-    const raw = await callClaude(prompt);
+    const raw = await callModel(prompt);
     const parsed = JSON.parse(raw);
     renderPriorityCards(parsed.focused_terms);
     priorityResults.style.display = 'block';
@@ -326,7 +326,7 @@ async function runAnalysis() {
 
     setLoadingStep('Analyzing with AI…');
     const prompt = buildSummaryPrompt(pdfText, regulations);
-    const raw = await callClaude(prompt);
+    const raw = await callModel(prompt);
 
     let parsed;
     try {

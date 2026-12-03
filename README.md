@@ -119,6 +119,7 @@ security-net/
 The Chrome extension prototype (Task 1 and Task 2 flows, Seattle knowledge base) was built by the team below. Darrick Nguyen then turned the prototype into a deployable project:
 - Moved the AI call behind a FastAPI backend so the API key stays server-side, with input limits, clear error handling and an extension-only CORS policy.
 - Added a health endpoint, pinned dependencies, a pytest suite, Docker and Render configs, and one-command local run scripts.
+- Added GitHub Actions CI: pytest, then a Docker image build and a `/health` smoke test against the running container.
 - Hardened the extension's API calls: key sent in a header instead of the URL, safe handling of empty or blocked model responses, backend-or-key settings in the popup.
 
 ## Limitations and next steps
@@ -130,4 +131,4 @@ The Chrome extension prototype (Task 1 and Task 2 flows, Seattle knowledge base)
 
 ## Team
 
-Darrick Nguyen, Iliya Babin, Jean Choe, Ali Aldhahi
+Darrick Nguyen, Iliya Babin, Jean Choe, Ali Aldhahi. The original team repository is [darrock712/Security-Net](https://github.com/darrock712/Security-Net).

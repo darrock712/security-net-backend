@@ -36,6 +36,20 @@ function injectSidebar() {
   });
 }
 
+// The page is the PDF, so fetching its own address gives the file, with the user's cookies if it needs them.
+async function readPDF() {
+  const response = await fetch(window.location.href, { signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error(`Could not download the PDF (${response.status})`);
+  const blob = await response.blob();
+  if (blob.size > 10 * 1024 * 1024) throw new Error('PDF is larger than 10 MB');
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(reader.result.slice(reader.result.indexOf(',') + 1));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob); // extension messages carry text, not bytes
+  });
+}
+
 // Listen for popup trigger
 chrome.runtime.onMessage.addListener((req, sender, sendResponse) => {
   if (req.action === 'openSidebar') {
@@ -44,6 +58,11 @@ chrome.runtime.onMessage.addListener((req, sender, sendResponse) => {
   }
   if (req.action === 'isPDF') {
     sendResponse({ isPDF: isPDFPage() });
+  }
+  if (req.action === 'readPDF') {
+    readPDF()
+      .then(base64 => sendResponse({ base64 }))
+      .catch(() => sendResponse({ error: "Can't read this PDF here. If it's a file on your computer, open it from a web address instead." }));
   }
   return true;
 });

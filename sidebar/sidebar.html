@@ -246,7 +246,9 @@
     .relevance-ok { background: var(--green-bg); color: #50a870; border-left: 2px solid var(--green); }
 
     .divider { height: 1px; background: var(--border); margin: 16px 0; }
-  </style>
+    .notice { display: none; margin-bottom: 14px; padding: 10px 12px; font-size: 12px; line-height: 1.45; border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 6px; }
+  .term-excerpt { margin-top: 8px; font-size: 12px; font-style: italic; opacity: 0.85; }
+</style>
 </head>
 <body>
 
@@ -266,6 +268,7 @@
       <div class="idle-icon">📄</div>
       <div class="idle-title">Ready to analyze</div>
       <div class="idle-sub">Click "Analyze This Lease" in the extension popup to get started.</div>
+      <button class="priority-submit-btn" id="sampleBtn" style="display:none;margin-top:14px">Try a sample lease</button>
     </div>
   </div>
 
@@ -280,6 +283,8 @@
 
   <!-- ── STATE: RESULTS ───────────────────────────────────── -->
   <div id="stateResults">
+
+    <div class="notice" id="notice" role="status"></div>
 
     <!-- Key Terms -->
     <div class="section-label">Key Terms</div>

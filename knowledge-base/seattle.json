@@ -1,70 +1,123 @@
 {
   "jurisdiction": "Seattle, WA",
-  "source": "Seattle Renter's Handbook 2024 + Washington State RCW",
+  "source": "Revised Code of Washington 59.18 and Seattle Municipal Code 7.24",
+  "last_reviewed": "2026-12-26",
+  "disclaimer": "General information, not legal advice. Laws change; check the linked source.",
   "regulations": [
     {
       "id": "security_deposit",
       "topic": "Security Deposit",
-      "rule": "No statutory cap, but must be returned within 21 days of move-out with itemized deductions.",
-      "market_norm": "Typically equal to one month's rent. Above 1.5x monthly rent is above market.",
-      "risk_threshold": "Flag if deposit exceeds 2x monthly rent",
-      "citation": "RCW 59.18.270"
+      "rule": "The deposit and non-refundable move-in fees together can't be more than the first month's rent, and the fees alone can't be more than 10% of it. The deposit or an itemized statement is due within 30 days after move-out.",
+      "market_norm": "Typically up to one month's rent.",
+      "risk_threshold": "Flag if the deposit (plus move-in fees) exceeds 1 month's rent, or the lease allows more than 30 days to return it",
+      "citation": "SMC 7.24.035; RCW 59.18.280",
+      "source": [
+        "https://seattle.gov/sdci/codes/common-code-questions/move-in-charges",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.280"
+      ],
+      "limits": {
+        "max_months_rent": 1,
+        "return_days": 30
+      }
     },
     {
       "id": "late_fee",
       "topic": "Late Fees",
-      "rule": "Late fees must be reasonable and reflect actual damages. Cannot be punitive.",
-      "market_norm": "Typical range: $25–$75 flat fee, or 1–5% of monthly rent.",
-      "risk_threshold": "Flag if late fee exceeds $100 or 5% of monthly rent",
-      "citation": "RCW 59.18.170"
+      "rule": "Seattle caps late fees at $10 per month. State law allows no late fee at all when rent is paid within 5 days of the due date.",
+      "market_norm": "$10 a month is the legal maximum in Seattle.",
+      "risk_threshold": "Flag if the late fee exceeds $10 a month or starts within 5 days of the due date",
+      "citation": "SMC 7.24.034; RCW 59.18.170",
+      "source": [
+        "https://council.seattle.gov/2023/04/18/councilmembers-morales-and-mosqueda-celebrate-passage-of-10-rental-late-fee-cap/",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.170"
+      ],
+      "limits": {
+        "max_dollars_per_month": 10
+      }
     },
     {
       "id": "landlord_entry",
       "topic": "Landlord Entry",
-      "rule": "Landlord must provide at least 2 days (48 hours) written notice before entering, except in emergencies.",
-      "market_norm": "48-hour notice is standard.",
-      "risk_threshold": "Flag if lease allows entry with less than 48 hours notice",
-      "citation": "RCW 59.18.150"
+      "rule": "The landlord must give at least 2 days' written notice before entering, or 1 day to show the unit, except in an emergency.",
+      "market_norm": "Two days' written notice is standard.",
+      "risk_threshold": "Flag if the lease allows entry with less than 48 hours' notice",
+      "citation": "RCW 59.18.150",
+      "source": [
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.150"
+      ],
+      "limits": {
+        "notice_hours": 48
+      }
     },
     {
       "id": "rent_increase",
       "topic": "Rent Increases",
-      "rule": "Landlord must provide 60 days written notice for any rent increase greater than 10%.",
-      "market_norm": "30-day notice for smaller increases is standard.",
-      "risk_threshold": "Flag if lease does not specify notice requirements for rent increases",
-      "citation": "Seattle Municipal Code 7.24.030"
+      "rule": "Seattle requires 180 days' written notice of any housing cost increase (state minimum: 90 days). State law bars increases in the first 12 months and caps them at 7% plus inflation or 10%, whichever is less, in any 12 months, with some exemptions.",
+      "market_norm": "Increases are usually offered at renewal.",
+      "risk_threshold": "Flag if the lease gives less than 180 days' notice, or allows an increase in the first year",
+      "citation": "SMC 7.24.030; RCW 59.18.140; RCW 59.18.700",
+      "source": [
+        "https://www.seattle.gov/rentinginseattle/housing-providers/managing-the-rental-relationship/housing-cost-increases",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.140",
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.700"
+      ],
+      "limits": {
+        "notice_days": 180
+      }
     },
     {
       "id": "early_termination",
       "topic": "Early Termination",
-      "rule": "No state cap on early termination penalties, but terms must be clearly disclosed in the lease.",
-      "market_norm": "Typical penalty: 1–2 months rent. Penalties over 2 months are above market.",
-      "risk_threshold": "Flag if penalty exceeds 2 months rent or terms are vague",
-      "citation": "RCW 59.18.310"
+      "rule": "If a tenant leaves early, the landlord must make a reasonable effort to re-rent the unit, which limits what the tenant owes.",
+      "market_norm": "Typical penalty: 1 to 2 months' rent.",
+      "risk_threshold": "Flag if the penalty exceeds 2 months' rent, takes the deposit on top of a penalty, or is vague",
+      "citation": "RCW 59.18.310",
+      "source": [
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.310"
+      ]
     },
     {
       "id": "pet_policy",
       "topic": "Pet Policy",
-      "rule": "No state regulation on pet fees, but amounts must be clearly disclosed before signing.",
-      "market_norm": "Pet deposit: $200–$500 one-time. Monthly pet rent: $25–$75.",
-      "risk_threshold": "Flag if pet fees are not disclosed or monthly pet rent exceeds $100",
-      "citation": "Seattle Renter's Handbook, Section 4"
+      "rule": "Seattle caps a pet deposit at 25% of the first month's rent, payable in three monthly installments.",
+      "market_norm": "Monthly pet rent varies; get it in writing.",
+      "risk_threshold": "Flag if the pet deposit exceeds 25% of the first month's rent or pet costs are not stated",
+      "citation": "SMC 7.24.035",
+      "source": [
+        "https://seattle.gov/sdci/codes/common-code-questions/move-in-charges"
+      ],
+      "limits": {
+        "deposit_max_pct": 25
+      }
+    },
+    {
+      "id": "prohibited_terms",
+      "topic": "Terms a lease can't have",
+      "rule": "A lease can't make the tenant waive rights under the tenant law or join-a-class-action rights, confess judgment, pay the landlord's attorney fees beyond what the law allows, free the landlord from liability, or pay rent only electronically. These terms are unenforceable.",
+      "market_norm": "Not applicable.",
+      "risk_threshold": "Flag any of these terms",
+      "citation": "RCW 59.18.230",
+      "source": [
+        "https://app.leg.wa.gov/RCW/default.aspx?cite=59.18.230"
+      ]
     },
     {
       "id": "subletting",
       "topic": "Subletting",
-      "rule": "Landlord may restrict subletting but must state this clearly in the lease.",
-      "market_norm": "Most leases require written landlord approval for subletting.",
-      "risk_threshold": "Flag if subletting is prohibited with no exceptions for extenuating circumstances",
-      "citation": "RCW 59.18.200"
+      "rule": "The lease sets the rule.",
+      "market_norm": "Most leases require the landlord's written approval.",
+      "risk_threshold": "Note if subletting is prohibited with no exceptions",
+      "citation": "No specific regulation applies",
+      "source": []
     },
     {
       "id": "utilities",
       "topic": "Utilities",
-      "rule": "Lease must clearly state which utilities the tenant is responsible for.",
-      "market_norm": "Tenant typically pays electricity and internet. Water/trash often included.",
-      "risk_threshold": "Flag if utility responsibilities are not clearly defined",
-      "citation": "Seattle Renter's Handbook, Section 2"
+      "rule": "The lease should say which utilities the tenant pays for.",
+      "market_norm": "Tenants typically pay electricity and internet. Water and trash are often included.",
+      "risk_threshold": "Note if utility responsibilities are not clearly defined",
+      "citation": "No specific regulation applies",
+      "source": []
     }
   ]
 }
